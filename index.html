@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Nilai Siswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Input Nilai Siswa</h2>
+
+    <form id="nilaiForm">
+
+        <div class="card">
+            <h3>Data Pengajar</h3>
+
+         <div class="form-group">
+                <label>Guru Pengajar</label>
+                <input type="text" id="guru" placeholder="Masukkan nama guru" required>
+            </div>
+
+            <div class="form-group">
+                <label>Pelajaran</label>
+                <select id="mapel" required>
+                    <option value="">---- Pilih Salah Satu ----</option>
+                    <option>Matematika</option>
+                    <option>Bahasa Indonesia</option>
+                    <option>Bahasa Inggris</option>
+                    <option>IPA</option>
+                    <option>IPS</option>
+                    <option>Pendidikan Agama</option>
+                </select>
+            </div>
+            </div>
+
+        <div class="card">
+            <h3>Data Siswa</h3>
+
+        <div class="form-group">
+                <label>Nama Siswa</label>
+                <input type="text" id="namaSiswa" placeholder="Masukkan nama siswa" required>
+            </div>
+
+            <div class="form-group">
+                <label>Kelas</label>
+                <select id="kelas" required>
+                    <option value="">---- Pilih Salah Satu ----</option>
+                   <option>Kelas 1</option>
+                   <option>Kelas 2</option>
+                   <option>Kelas 3</option>
+                   <option>Kelas 4</option>
+                   <option>Kelas 5</option>
+                   <option>Kelas 6</option>
+                </select>
+            </div>
+            </div>
+
+             <div class="card">
+        <h3>Data Kehadiran</h3>
+
+        <div class="form-group">
+            <label>Sakit</label>
+            <input type="number" min="0">
+        </div>
+
+        <div class="form-group">
+            <label>Izin</label>
+            <input type="number" min="0">
+        </div>
+
+        <div class="form-group">
+            <label>Alfa</label>
+            <input type="number" min="0">
+        </div>
+    </div>
+
+            <div class="card">
+        <h3>Kegiatan Ekstrakurikuler</h3>
+
+        <div class="form-group">
+            <label>Nama Ekstrakurikuler</label>
+            <input type="text" placeholder="Masukkan nama esktrakurikuler">
+        </div>
+
+        <div class="form-group">
+            <label>Nilai Ekstrakurikuler</label>
+            <input type="number" min="0" max="100">
+        </div>
+    </div>
+
+    <!-- ================= DATA PELANGGARAN ================= -->
+<div class="card">
+    <h3>Data Pelanggaran</h3>
+
+    <div class="form-group">
+        <label>Jenis Pelanggaran</label>
+        <input type="text" id="jenisPelanggaran" placeholder="Contoh: Tidak memakai seragam">
+    </div>
+
+    <div class="form-group">
+        <label>Kategori Pelanggaran</label>
+        <select id="kategoriPelanggaran">
+            <option value="">-- Pilih Kategori --</option>
+            <option value="5">Ringan (5 Poin)</option>
+            <option value="15">Sedang (15 Poin)</option>
+            <option value="30">Berat (30 Poin)</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Poin Tambahan</label>
+        <input type="number" id="poinTambahan" min="0" value="0">
+    </div>
+
+    <div class="form-group">
+        <label>Total Poin Pelanggaran</label>
+        <input type="text" id="totalPoin" readonly>
+    </div>
+
+    <div class="form-group">
+        <label>Status Disiplin</label>
+        <input type="text" id="statusDisiplin" readonly>
+    </div>
+</div>
+
+        <div class="card">
+            <h3>Input Nilai</h3>
+
+            <div class="form-group">
+                <label>Nilai Tugas 1</label>
+                <input type="number" id="tugas1" min="0" max="100" required>
+            </div>
+
+            <div class="form-group">
+                <label>Nilai Tugas 2</label>
+                <input type="number" id="tugas2" min="0" max="100" required>
+            </div>
+
+            <div class="form-group">
+                <label>Nilai Tugas 3</label>
+                <input type="number" id="tugas3" min="0" max="100" required>
+            </div>
+
+            <div class="form-group">
+                <label>Nilai UTS</label>
+                <input type="number" id="uts" min="0" max="100" required>
+            </div>
+
+            <div class="form-group">
+                <label>Nilai UAS</label>
+                <input type="number" id="uas" min="0" max="100" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn">Simpan Nilai</button>
+
+    </form>
+
+    <div id="output" class="result"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
