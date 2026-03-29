@@ -54,7 +54,7 @@ document.getElementById("nilaiForm").addEventListener("submit", function(e) {
     const kelas = document.getElementById('kelas').value;
 
     // Ambil semua input number (untuk perhitungan rata-rata akademik)
-    // Kita filter hanya untuk Tugas, UTS, dan UAS agar tidak tercampur poin pelanggaran
+    //filter hanya untuk Tugas, UTS, dan UAS agar tidak tercampur poin pelanggaran
     const t1 = parseFloat(document.getElementById('tugas1').value) || 0;
     const t2 = parseFloat(document.getElementById('tugas2').value) || 0;
     const t3 = parseFloat(document.getElementById('tugas3').value) || 0;
@@ -63,7 +63,7 @@ document.getElementById("nilaiForm").addEventListener("submit", function(e) {
 
     const rataRata = (t1 + t2 + t3 + uts + uas) / 5;
 
-    // Tentukan Predikat & Status
+    // Predikat & Status
     let predikat = "";
     let status = "";
 
@@ -111,19 +111,12 @@ document.getElementById("nilaiForm").addEventListener("submit", function(e) {
 
 });
 
-    //4. Navigasi dan render 
-    function bukaHalaman(halaman) {
-    window.history.pushState({ section: halaman }, "", `#${halaman}`);
-    const divInput = document.getElementById('div-input');
-    const divData = document.getElementById('div-data');
-
-    if (halaman === 'input') {
-        divInput.style.display = 'block';
-        divData.style.display = 'none';
+    // Fungsi Navigasi MPA (Pindah file fisik)
+function bukaHalaman(halaman) {
+    if (halaman === 'input' || halaman === 'index') {
+        window.location.href = 'index.html';
     } else {
-        divInput.style.display = 'none';
-        divData.style.display = 'block';
-        renderTabel(); 
+        window.location.href = 'dashboard.html';
     }
 }
 

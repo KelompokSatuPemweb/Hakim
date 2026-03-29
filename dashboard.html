@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Audit Siswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Database Audit Terperinci</h2>
+
+    <div style="text-align: center; margin-bottom: 20px; display: flex; justify-content: center; gap: 10px;">
+        <a href="index.html" class="btn" style="width: auto; padding: 10px 20px; background: #555; text-decoration: none;">Kembali ke Input</a>
+        <a href="dashboard.html" class="btn" style="width: auto; padding: 10px 20px; text-decoration: none;">Refresh Data</a>
+    </div>
+
+    <div id="div-data">
+        <div class="card">
+            <h3>Data Tersimpan</h3>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; min-width: 1000px;">
+                    <thead>
+                        <tr style="background: #ff0000; color: white; text-align: left;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Waktu Input</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Data Pengajar</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Data Siswa</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Data Kehadiran</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Data Pelanggaran</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Data Nilai (T1-UAS)</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Status Akhir</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // Memastikan tabel langsung muncul saat halaman dimuat
+    window.onload = function() {
+        renderTabel();
+    };
+</script>
+</body>
+</html>
