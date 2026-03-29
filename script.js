@@ -40,7 +40,7 @@ kategoriSelect.addEventListener('change', updatePelanggaran);
 poinTambahanInput.addEventListener('input', updatePelanggaran);
 
 // Event Listener Form Submit (Gabungan Logic Lama + API)
-document.getElementById("nilaiForm").addEventListener("submit", async function(e) {
+document.getElementById("nilaiForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
     // Bagian cookies
@@ -99,29 +99,15 @@ document.getElementById("nilaiForm").addEventListener("submit", async function(e
         <p><strong>Status Disiplin:</strong> ${payload.pelanggaran.statusDisiplin}</p>
     `;
 
+    // Ambil data lama dari localstorage
     let databaseSiswa = JSON.parse(localStorage.getItem('databaseSiswa')) || [];
     
+    //tambah data baru
     databaseSiswa.push(payload);
 
+    //simpan ke localstorage
     localStorage.setItem('databaseSiswa', JSON.stringify(databaseSiswa));
 
-    // Sinkronisasi ke Backend (Gunakan IP Laptopmu)
-    try {
-        const response = await fetch('http://localhost:3000/api/save-audit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-
-        if (response.ok) {
-            alert("Data Berhasil Disimpan ke Server Kelompok!");
-        } else {
-            alert("Data Tersimpan di Layar, tapi Gagal Kirim ke Server.");
-        }
-    } catch (error) {
-        console.error("Error API:", error);
-        alert("Server tidak terdeteksi. Pastikan file 'server.js' di folder backend sudah running!");
-    }
 
 });
 
@@ -187,11 +173,11 @@ function renderTabel() {
             </tr>`;
     });
 
-    // Mengisi otomatis nama guru dari Cookie saat halaman dimuat
+}
+ // Mengisi otomatis nama guru dari Cookie saat halaman dimuat
 window.onload = function() {
     const savedGuru = getCookie("last_guru");
     if (savedGuru) {
         document.getElementById('guru').value = savedGuru;
     }
         };
-}
